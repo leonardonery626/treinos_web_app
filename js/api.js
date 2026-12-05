@@ -2,7 +2,7 @@
 //
 // Cole aqui a URL do Web App publicado (termina em /exec). Ela não é segredo:
 // o acesso é protegido pelo token, que fica só no seu aparelho (localStorage).
-export const API_URL = 'COLE_AQUI_A_URL_DO_WEB_APP';
+export const API_URL = 'https://script.google.com/macros/s/AKfycbzUKceRJ2j19yRpCAJ1WdaQWwAvrJYCrTvaIZYIpzkq-DY2N4D3jPANtvBjwO8DUxYP/exec';
 
 const TOKEN_KEY = 'treinos.token';
 

@@ -4,12 +4,14 @@ import { store, loadCache, refreshBase } from './store.js';
 import { askToken, onToken, handleError } from './ui.js';
 import { initTreino, renderTreino } from './treino.js';
 import { initHistorico, renderHistorico } from './historico.js';
+import { initAnalises, renderAnalises } from './analises.js';
 
 const $ = id => document.getElementById(id);
 
 const VIEWS = {
   treino: { titulo: 'Treino', render: () => renderTreino() },
-  historico: { titulo: 'Histórico', render: () => renderHistorico() }
+  historico: { titulo: 'Histórico', render: () => renderHistorico() },
+  analises: { titulo: 'Análises', render: () => renderAnalises() }
 };
 let configurado = false;
 
@@ -35,6 +37,7 @@ function start() {
   $('badge-mock').hidden = !isMock;
   initTreino();
   initHistorico();
+  initAnalises();
 
   $('btn-config').addEventListener('click', () =>
     askToken(getToken() ? 'Para trocar o token, digite o novo valor.' : undefined));

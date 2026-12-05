@@ -40,11 +40,60 @@
       </div>
       <div id="hist-lista"></div>
     </section>
+
+    <section id="view-analises" class="view" hidden>
+      <div class="toolbar">
+        <p class="hint">Calculado a partir de todos os registros.</p>
+        <button id="btn-an-atualizar" class="btn-link" type="button">Atualizar</button>
+      </div>
+      <p id="an-vazio" class="empty">Carregando…</p>
+      <div id="an-conteudo" hidden>
+        <div id="an-resumo" class="resumo"></div>
+
+        <section class="panel">
+          <h2>Evolução por exercício</h2>
+          <select id="sel-ex" aria-label="Exercício"></select>
+          <div class="chart-box"><canvas id="ch-evolucao"></canvas></div>
+          <p id="ev-nota" class="hint"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Volume semanal</h2>
+          <p class="hint">Σ carga × reps de cada exercício, por treino.</p>
+          <div class="chart-box"><canvas id="ch-volume"></canvas></div>
+        </section>
+
+        <section class="panel">
+          <h2>Treinos por semana</h2>
+          <div class="chart-box small"><canvas id="ch-freq"></canvas></div>
+        </section>
+
+        <section class="panel">
+          <h2>Sem evolução</h2>
+          <label class="inline">Recorde de 1RM mais antigo que
+            <input id="x-semanas" type="number" min="1" max="52" inputmode="numeric"> semanas
+          </label>
+          <ul id="ul-sem-evolucao" class="lista-alerta"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>Últimas 4 semanas</h2>
+          <p class="hint">Média atual e variação em relação às 4 semanas anteriores.</p>
+          <div id="tb-comparativo" class="table-wrap"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Recordes pessoais</h2>
+          <div id="tb-recordes" class="table-wrap"></div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <nav class="tabbar" aria-label="Seções">
     <a href="#treino" data-view="treino"><span aria-hidden="true">🏋️</span>Treino</a>
     <a href="#historico" data-view="historico"><span aria-hidden="true">🗂️</span>Histórico</a>
+    <a href="#analises" data-view="analises"><span aria-hidden="true">📈</span>Análises</a>
   </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

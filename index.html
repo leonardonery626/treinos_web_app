@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Treinos">
+  <title>Treinos</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="titulo">Treino</h1>
+    <span id="badge-mock" class="badge" hidden>modo teste</span>
+    <button id="btn-config" class="icon-btn" type="button" aria-label="Configurações">⚙</button>
+  </header>
+
+  <main>
+    <section id="view-treino" class="view" aria-labelledby="titulo">
+      <div class="treino-head">
+        <div id="hoje" class="hoje"></div>
+        <div id="seg-treino" class="seg" role="group" aria-label="Escolher treino"></div>
+        <p id="sugestao" class="hint"></p>
+      </div>
+      <div id="draft-banner" class="banner" hidden>
+        <span id="draft-text">Rascunho em andamento</span>
+        <button id="btn-descartar" class="btn-link" type="button">Descartar</button>
+      </div>
+      <div id="lista-exercicios" class="lista"></div>
+      <div class="save-bar">
+        <button id="btn-salvar" class="btn-primary btn-big" type="button">Salvar treino</button>
+      </div>
+    </section>
+
+    <section id="view-historico" class="view" hidden>
+      <div class="toolbar">
+        <p class="hint">Toque num registro para corrigir ou apagar.</p>
+        <button id="btn-hist-atualizar" class="btn-link" type="button">Atualizar</button>
+      </div>
+      <div id="hist-lista"></div>
+    </section>
+
+    <section id="view-analises" class="view" hidden>
+      <div class="toolbar">
+        <p class="hint">Calculado a partir de todos os registros.</p>
+        <button id="btn-an-atualizar" class="btn-link" type="button">Atualizar</button>
+      </div>
+      <p id="an-vazio" class="empty">Carregando…</p>
+      <div id="an-conteudo" hidden>
+        <div id="an-resumo" class="resumo"></div>
+
+        <section class="panel">
+          <h2>Evolução por exercício</h2>
+          <select id="sel-ex" aria-label="Exercício"></select>
+          <div class="chart-box"><canvas id="ch-evolucao"></canvas></div>
+          <p id="ev-nota" class="hint"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Volume semanal</h2>
+          <p class="hint">Σ carga × reps de cada exercício, por treino.</p>
+          <div class="chart-box"><canvas id="ch-volume"></canvas></div>
+        </section>
+
+        <section class="panel">
+          <h2>Treinos por semana</h2>
+          <div class="chart-box small"><canvas id="ch-freq"></canvas></div>
+        </section>
+
+        <section class="panel">
+          <h2>Sem evolução</h2>
+          <label class="inline">Recorde de 1RM mais antigo que
+            <input id="x-semanas" type="number" min="1" max="52" inputmode="numeric"> semanas
+          </label>
+          <ul id="ul-sem-evolucao" class="lista-alerta"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>Últimas 4 semanas</h2>
+          <p class="hint">Média atual e variação em relação às 4 semanas anteriores.</p>
+          <div id="tb-comparativo" class="table-wrap"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Recordes pessoais</h2>
+          <div id="tb-recordes" class="table-wrap"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Seções">
+    <a href="#treino" data-view="treino"><span aria-hidden="true">🏋️</span>Treino</a>
+    <a href="#historico" data-view="historico"><span aria-hidden="true">🗂️</span>Histórico</a>
+    <a href="#analises" data-view="analises"><span aria-hidden="true">📈</span>Análises</a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="dlg-token">
+    <form method="dialog" class="dlg-form">
+      <h2>Token de acesso</h2>
+      <p id="token-msg" class="hint"></p>
+      <input id="token-input" type="password" autocomplete="off" placeholder="Token" required>
+      <div class="dlg-actions">
+        <button id="token-cancel" class="btn-secondary" value="cancel" formnovalidate type="submit">Cancelar</button>
+        <button class="btn-primary" value="ok" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-edit">
+    <form id="form-edit" method="dialog" class="dlg-form">
+      <h2 id="edit-titulo">Editar registro</h2>
+      <div class="fields">
+        <label class="field">Data
+          <input name="data" type="date" required>
+        </label>
+        <label class="field">Treino
+          <select name="treino"></select>
+        </label>
+        <label class="field">Carga máx. (kg)
+          <input name="carga" inputmode="decimal" autocomplete="off">
+        </label>
+        <label class="field">Reps das séries
+          <input name="reps" inputmode="decimal" autocomplete="off">
+        </label>
+      </div>
+      <label class="field">Obs
+        <input name="obs" type="text" autocomplete="off">
+      </label>
+      <div class="dlg-actions">
+        <button id="edit-apagar" class="btn-danger" type="button">Apagar</button>
+        <span class="spacer"></span>
+        <button class="btn-secondary" value="cancel" formnovalidate type="submit">Cancelar</button>
+        <button id="edit-salvar" class="btn-primary" type="button">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -158,3 +158,42 @@ dialog::backdrop { background: rgba(0, 0, 0, .65); }
 }
 .dlg-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 .dlg-actions .spacer { flex: 1; }
+
+/* ------------------------------------------------------------ abas */
+
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; height: calc(var(--tabbar-h) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: var(--surface); border-top: 1px solid var(--border);
+}
+.tabbar a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600;
+}
+.tabbar a span { font-size: 22px; line-height: 1; filter: grayscale(1); opacity: .7; }
+.tabbar a.active { color: var(--accent); }
+.tabbar a.active span { filter: none; opacity: 1; }
+
+/* ------------------------------------------------------------ histórico */
+
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.toolbar .hint { margin: 0; }
+
+.sessao { margin-bottom: 16px; }
+.sessao h3 {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 0 0 6px; font-size: 15px; color: var(--muted); text-transform: capitalize;
+}
+.sessao h3 b { color: var(--text); font-size: 17px; }
+.sessao ul { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.sessao li + li { border-top: 1px solid var(--border); }
+.reg {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  min-height: 56px; padding: 10px 14px; background: none; border: 0; text-align: left;
+}
+.reg:active { background: var(--surface-2); }
+.reg .nome { flex: 1; font-size: 15px; }
+.reg .nome small { display: block; color: var(--muted); font-style: italic; }
+.reg .valor { font-weight: 600; white-space: nowrap; }
+.mais { display: block; width: 100%; margin-top: 8px; }

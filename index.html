@@ -32,7 +32,20 @@
         <button id="btn-salvar" class="btn-primary btn-big" type="button">Salvar treino</button>
       </div>
     </section>
+
+    <section id="view-historico" class="view" hidden>
+      <div class="toolbar">
+        <p class="hint">Toque num registro para corrigir ou apagar.</p>
+        <button id="btn-hist-atualizar" class="btn-link" type="button">Atualizar</button>
+      </div>
+      <div id="hist-lista"></div>
+    </section>
   </main>
+
+  <nav class="tabbar" aria-label="Seções">
+    <a href="#treino" data-view="treino"><span aria-hidden="true">🏋️</span>Treino</a>
+    <a href="#historico" data-view="historico"><span aria-hidden="true">🗂️</span>Histórico</a>
+  </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -44,6 +57,35 @@
       <div class="dlg-actions">
         <button id="token-cancel" class="btn-secondary" value="cancel" formnovalidate type="submit">Cancelar</button>
         <button class="btn-primary" value="ok" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-edit">
+    <form id="form-edit" method="dialog" class="dlg-form">
+      <h2 id="edit-titulo">Editar registro</h2>
+      <div class="fields">
+        <label class="field">Data
+          <input name="data" type="date" required>
+        </label>
+        <label class="field">Treino
+          <select name="treino"></select>
+        </label>
+        <label class="field">Carga máx. (kg)
+          <input name="carga" inputmode="decimal" autocomplete="off">
+        </label>
+        <label class="field">Reps das séries
+          <input name="reps" inputmode="decimal" autocomplete="off">
+        </label>
+      </div>
+      <label class="field">Obs
+        <input name="obs" type="text" autocomplete="off">
+      </label>
+      <div class="dlg-actions">
+        <button id="edit-apagar" class="btn-danger" type="button">Apagar</button>
+        <span class="spacer"></span>
+        <button class="btn-secondary" value="cancel" formnovalidate type="submit">Cancelar</button>
+        <button id="edit-salvar" class="btn-primary" type="button">Salvar</button>
       </div>
     </form>
   </dialog>
